@@ -1658,7 +1658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 523313252e1408d44ac39bb51e514d8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ballPrefab: {fileID: 440543702576226640, guid: ae91aeeb1611e604896a23bcd766715e, type: 3}
+  ballPrefab: {fileID: -3706217271432704705, guid: ae91aeeb1611e604896a23bcd766715e, type: 3}
   firePoint: {fileID: 293129080}
   launchSpeed: 30
   shootSound: {fileID: 8300000, guid: 3b3366a81561752469f6f01c56994e64, type: 3}

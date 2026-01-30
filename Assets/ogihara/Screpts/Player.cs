@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IBulletSpawner
 {
     public static PlayerController Instance { get; private set; }
 
@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("発射設定")]
     [SerializeField]
-    private GameObject ballPrefab;
+    private Bullet ballPrefab;
     [SerializeField]
     private Transform firePoint;
     [SerializeField]
@@ -22,6 +22,9 @@ public class PlayerController : MonoBehaviour
     private AudioClip shootSound;
     private AudioSource audioSource;
 
+    //IShootable shooter = new ShooterNormal();
+    //IShootable shooter = new ShooterWide(3, 10);
+    IShootable shooter = new ShooterDouble();
 
     void Awake()
     {
@@ -97,6 +100,9 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        shooter.Shoot(this, firePoint.position);
+        
+        /*
         // ワイドショットが有効でなければ、通常の1発を発射
         if (!stats.isWideShotEnabled || stats.wideShotCount <= 1)
         {
@@ -137,6 +143,7 @@ public class PlayerController : MonoBehaviour
             }
             Destroy(newBall, 3f);
         }
+        */
     }
     // ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
 
@@ -146,5 +153,21 @@ public class PlayerController : MonoBehaviour
         {
             audioSource.PlayOneShot(shootSound);
         }
+    }
+
+    /// <summary>
+    /// 指定のプレハブを、指定の個数生成して、返すメソッド。
+    /// </summary>
+    /// <param name="prefab">生成したいプレハブ</param>
+    /// <param name="spawnCount">生成個数</param>
+    /// <returns></returns>
+    public Bullet[] SpawnBullets(int spawnCount)
+    {
+        var bullets = new Bullet[spawnCount];
+        for (int i = 0;i < spawnCount; i++)
+        {
+            bullets[i] = Instantiate<Bullet>(ballPrefab);
+        }
+        return bullets;
     }
 }
